@@ -145,6 +145,12 @@ for (int i = 0; i < 50; i++) {
 ## lesson 12: Using the GPU
 
 ## lesson 13: Tuples
+- `select`?
+- `tuple`是`Exprs`的固定大小集合。 `tuple`中的每个`Expr`可能具有不同的类型。 
+- `tuple`的realize返回的是一组std::vector<Buffer>的集合
+- 所有`Tuple`元素在同一循环嵌套中的同一域上一起求值，但存储在不同的分配中。
+- 经常用在reductions中 
+
 
 ## lesson 14: The Halide type system
 ```c++
@@ -166,6 +172,9 @@ Type valid_halide_types[] = {
 - 
 
 ## lesson 19: Wrapper Funcs
+- 使用`Func::in`和`ImageParam::in`对func在不同的地方进行不同的调度；
+- 可用于通过一些较小的中间缓冲区（可能在堆栈上或在共享的GPU内存中）从Func分阶段加载。
+- `Func::in`也可用于将Func的多个阶段组合到同一循环嵌套中。  
 
 
 
