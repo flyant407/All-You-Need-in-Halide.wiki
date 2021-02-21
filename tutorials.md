@@ -174,7 +174,17 @@ Type valid_halide_types[] = {
 ## lesson 19: Wrapper Funcs
 - 使用`Func::in`和`ImageParam::in`对func在不同的地方进行不同的调度；
 - 可用于通过一些较小的中间缓冲区（可能在堆栈上或在共享的GPU内存中）从Func分阶段加载。
-- `Func::in`也可用于将Func的多个阶段组合到同一循环嵌套中。  
+- `Func::in`也可用于将Func的多个阶段组合到同一循环嵌套中。 
+
+## lesson 21: Auto-Scheduler
+- `set_estimates()`用来设置参数范围，auto-scheduler在这个范围内找到一个好的schedule，这个参数范围可以是任意值，但是与实际使用的值接近对最终的schedule的效果越好；
+- 每一个Generator都有一个隐含的叫做`auto_schedule`的GeneratorParam，将其设置为true，halide会在所有的output pipeline上自动调用auto-schedule()；
+- 每一个Generator都有一个隐含的叫做`machine_params`的GeneratorParam，用来设置auto-scheduler对应的硬件的参数；没有特别指定的话，默认是通用cpu；比如：并行度，cache大小等；
+- 当前auto-schedule不支持与已有的schedule混合使用；
+- 把`HL_DEBUG_CODEGEN`设置到3就可以把生成的schedule打印到stdout；更常用的方式是使用-e选项；
+- 当前auto-schedule只支持cpu做tiling、简单vectorization和parallelization；不支持line buffer、storage reordering和factoring reduction；
+
+
 
 
 
