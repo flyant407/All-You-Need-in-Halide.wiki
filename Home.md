@@ -3,7 +3,7 @@ Welcome to the MyHalide wiki!
 
 ## 如何使用
 ### 下载
-> git clone https://github.com/flyant407/MyHalide.git
+> git clone https://github.com/flyant407/All-You-Need-in-Halide.git
 ### 编译依赖
 #### llvm
 - 下载已经编译好的版本
