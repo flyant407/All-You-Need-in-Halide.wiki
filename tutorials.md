@@ -1,9 +1,9 @@
 ## lesson01
 ### 知识点
-- `Halide::Func` 表示一个pipeline stage；表示对每一个像素点定义的操作，可以理解为一个computed image
+- `Halide::Func` 表示一个pipeline stage；表示对每一个像素点应该是什么值，可以理解为一个computed image，在每一个坐标处都定义为变量的表达式（Expr）
 - `Halide::Var` 表示`Halide::Func`中的一个变量；一般x表示column坐标，y表示row坐标
-- `Halide::Expr`与`Halide::Func`类似，只是对一些操作符做了重载；
-- Halide是`meta-programming`，描述计算的c++ program仅仅是在memory中的，没有实际对每个像素进行操作；对于`JIT`模式下可以使用`realize`编译并运行算法的描述代码；`realize`需要传入被处理的图像的domain作为参数和输出的resolution；
+- `Halide::Expr`表示的是有固定值的对象；
+- Halide是`meta-programming`，（在运行时完成部分本应在编译时完成的工作）描述计算的c++ program仅仅是在memory中的，没有实际对每个像素进行操作；对于`JIT`模式下可以使用`realize`编译并运行算法的描述代码；`realize`需要传入被处理的图像的domain作为参数和输出的resolution；
 - Halide支持type inference，规则与c一样。
 ### 疑问
 
