@@ -3,7 +3,6 @@
 > Multi-Level Intermediate Representation，
 - 目标
 > 构建一个可重用可扩展的编译器基础设施；解决软件碎片化问题，改进异构硬件的编译，显著的降低构建DSC（domain specific compiler）的成本，并连接已有的编译器；
-
 ## 2. MLIR 使用编译器加速
 在tensorflow中MLIR是TensorFlow的中间表示和编译器框架，也是llvm项目的一部分
 ### 2.1  MLIR优点：
@@ -52,3 +51,5 @@ cmake -G Ninja ../llvm \
 
 cmake --build . --target check-mlir
 ```
+**MLIR 同样支持在编译器内部使用机器学习技术！这一点尤为重要，因为在进行扩展时，开发数字库的工程师无法跟上 ML 模型或硬件的多样化速度。MLIR 的扩展性有助于探索代码降阶策略，并在抽象之间执行逐步降阶。**
+
