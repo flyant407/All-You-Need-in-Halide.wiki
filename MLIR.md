@@ -20,7 +20,7 @@
 MLIR具备对不同层级IR的表示功能，具备对不同对硬件和功能进行建模的能力；
 
 **MLIR 同样支持在编译器内部使用机器学习技术！这一点尤为重要，因为在进行扩展时，开发数字库的工程师无法跟上 ML 模型或硬件的多样化速度。MLIR 的扩展性有助于探索代码降阶策略，并在抽象之间执行逐步降阶。**
-## 3. MLIR Tutorial
+## 3. 工程编译
 ### 3.1 代码下载
 `git clone git@github.com:llvm/llvm-project.git`
 ### 3.2 build
@@ -51,5 +51,17 @@ cmake -G Ninja ../llvm \
 
 cmake --build . --target check-mlir
 ```
+## 4. 科大学生作业
+[编译原理和技术-G7](https://www.bilibili.com/video/BV1hz4y1m7Cu?from=search&seid=1357984669132207803&spm_id_from=333.337.0.0)
+[编译原理和技术-G5](https://www.bilibili.com/video/BV1hz4y1m7Cu?from=search&seid=1357984669132207803&spm_id_from=333.337.0.0)
+[编译原理和技术-G4](https://www.bilibili.com/video/BV1kv411s7Tp?from=search&seid=1357984669132207803&spm_id_from=333.337.0.0)
+
+指导老师是[张昱](http://staff.ustc.edu.cn/~yuzhang/cindex.html)
+
+- toy dialect 中的 affine dialect主要是对for循环的操作，可以看一下这个里面能支持的类型。
+- 如果要新增算子拓展支持，需要首先在Toy dialect中定义参数格式，类型推断，类型检查；然后为了能够使用affine dialect，还需要lower to affine dialect；利用affine提供的`buildAffineLoopNest`接口以及`AffineMap`、设计算子到`Affine`的转化；最后如果要lower to other dialect 则使用其他dialect中定义的算子，利用相应的`create`方法设计； 
+- `linalg` Dialect是MLIR的一个模块，相当于MLIR版本的numpy
+
+
 **MLIR 同样支持在编译器内部使用机器学习技术！这一点尤为重要，因为在进行扩展时，开发数字库的工程师无法跟上 ML 模型或硬件的多样化速度。MLIR 的扩展性有助于探索代码降阶策略，并在抽象之间执行逐步降阶。**
 
